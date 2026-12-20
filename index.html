@@ -25,6 +25,7 @@ i{font-style:normal}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #app{height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+@font-face{font-family:"SSRONET Handwritten";src:url("ssronet-handwritten.woff2") format("woff2");font-display:swap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -34,13 +35,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
 <style>
 header{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:26px 12px 14px 14px;border-bottom:1.5px solid var(--line)}
 .ttl{flex:1;display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden}
-#big{font:900 clamp(24px,7.6vw,44px)/1 var(--doodle);overflow:hidden;text-overflow:clip;letter-spacing:-.5px;transform:rotate(-1deg);display:inline-block}
+#big{font:900 clamp(24px,7.6vw,38px)/1 var(--doodle);overflow:hidden;text-overflow:clip;letter-spacing:-.5px;transform:rotate(-1deg);display:inline-block}
 #big.num{font-family:var(--doodle)}
-#sub{flex:none;font-size:16px;color:var(--mute)}
+#sub{flex:none;font-size:14px;color:var(--mute)}
 .nav{display:flex;gap:5px;flex:none}
-.nav button{height:38px;min-width:40px;padding:0 9px;border:1.5px solid var(--line);border-radius:11px;font-weight:700;font-size:16px;display:grid;place-items:center;background:var(--bg)}
+.nav button{height:32px;min-width:36px;padding:0 9px;border:1.5px solid var(--line);border-radius:10px;font-weight:700;font-size:14px;display:grid;place-items:center;background:var(--bg)}
 .nav button:active{background:var(--pill)}
-.nav svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.nav svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <header>
   <div class="ttl"><span id="big">DECEMBER</span><span id="sub"></span></div>
@@ -55,19 +56,19 @@ header{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
 <style>
 main{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative}
 .wh{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1.5px solid var(--line)}
-.wh span,.wc .h{font-size:14px;font-weight:700;text-align:right;padding:8px 7px 6px;border-right:1.5px solid var(--line)}
+.wh span,.wc .h{font-size:calc(12px * var(--fz,1));font-weight:700;text-align:right;padding:6px 6px 5px;border-right:1.5px solid var(--line)}
 .wh span:last-child{border-right:0}
 .mgw{flex:1;overflow-y:auto;scrollbar-width:none}
 .mg{height:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.c{border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);padding:4px 3px 6px;display:flex;flex-direction:column;gap:2px;cursor:pointer}
+.c{border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);padding:5px 4px 6px;display:flex;flex-direction:column;gap:3px;cursor:pointer}
 .c:nth-child(7n){border-right:0}
 .c:active{background:var(--shade)}
-.n{align-self:flex-end;font-size:21px;line-height:1;min-width:30px;height:30px;display:grid;place-items:center;border-radius:50%;padding:0 2px}
+.n{align-self:flex-end;font-size:calc(15px * var(--fz,1));line-height:1;min-width:24px;height:24px;display:grid;place-items:center;border-radius:50%;padding:0 2px}
 .o .n{color:var(--mute)}
 .n.t{background:var(--ink);color:var(--inv)}
-.ch{font-size:13px;line-height:1.2;overflow-wrap:anywhere;white-space:pre-wrap;padding:0 1px}
+.ch{font-size:calc(12px * var(--fz,1));line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap;padding:0 1px}
 .ct{display:flex;justify-content:space-between;align-items:flex-start;gap:2px}
-.st{font-size:13px;line-height:1.1;white-space:nowrap;overflow:hidden;text-align:right;letter-spacing:-1px}
+.st{font-size:12px;line-height:1.1;white-space:nowrap;overflow:hidden;text-align:right;letter-spacing:-1px}
 .ch.dn{text-decoration:line-through;opacity:.45}
 .ph{margin-top:auto;width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;flex:none;min-height:0}
 .mg.sl{animation:sl .22s ease-out}.mg.sr{animation:sr .22s ease-out}
@@ -77,10 +78,10 @@ main{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative
 .wk::-webkit-scrollbar,.yr::-webkit-scrollbar{display:none}
 .wc{flex:0 0 25%;scroll-snap-align:start;display:flex;flex-direction:column;border-right:1.5px solid var(--line);cursor:pointer}
 .wc .h{border-right:0;border-bottom:1.5px solid var(--line)}
-.wc .dt{display:flex;justify-content:flex-end;padding:8px 6px;border-bottom:1.5px solid var(--line);min-height:76px}
-.wc .dt .n{font-size:28px;width:44px;height:44px}
+.wc .dt{display:flex;justify-content:flex-end;padding:6px 6px;border-bottom:1.5px solid var(--line);min-height:56px}
+.wc .dt .n{font-size:calc(19px * var(--fz,1));width:32px;height:32px}
 .wc .bd{flex:1;padding:6px 5px;display:flex;flex-direction:column;gap:5px}
-.wc .ch{font-size:15px}
+.wc .ch{font-size:calc(14px * var(--fz,1))}
 .wc .st{font-size:18px;text-align:left}
 .wc .bd{overflow-y:auto}
 .wc.we .bd{background:var(--shade)}
@@ -89,7 +90,7 @@ main{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative
 <main id="main"></main>
 
 <style>
-.rem{padding:12px 14px;font-size:20px;border-bottom:1.5px solid var(--line)}
+.rem{padding:12px 14px;font-size:calc(20px * var(--fz,1));border-bottom:1.5px solid var(--line)}
 .dp{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden}
 .dp section{display:flex;flex-direction:column;overflow:hidden}
 .pl{border-right:1.5px solid var(--line)}
@@ -120,10 +121,10 @@ main{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative
 .ym{position:sticky;left:0;z-index:1;background:var(--bg);display:grid;place-items:center;font:900 22px/1 var(--doodle);border-right:2px solid var(--line);border-bottom:1.5px solid var(--line)}
 .ym:nth-child(odd) span{display:inline-block;transform:rotate(-2deg)}
 .yc{border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);padding:3px 4px;display:flex;flex-direction:column;gap:2px;overflow:hidden;cursor:pointer}
-.yc .n{font-size:15px;min-width:24px;height:24px}
+.yc .n{font-size:calc(13px * var(--fz,1));min-width:22px;height:22px}
 .yc.we{background:var(--shade)}.yc.we .n{color:var(--mute)}
 .yc.x{background:var(--shade);cursor:default}
-.yc .ch{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yc .ch{font-size:calc(12px * var(--fz,1));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .yc .ph{width:34px;margin-left:auto;border-radius:5px}
 </style>
 
@@ -148,7 +149,7 @@ main{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative
 </style>
 <style>
 nav.tabs{display:flex;align-items:center;justify-content:space-around;gap:4px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));border-top:1.5px solid var(--line)}
-.tabs button{flex:1;height:50px;border-radius:25px;font-size:clamp(17px,4.8vw,21px);font-weight:700}
+.tabs button{flex:1;height:44px;border-radius:22px;font-size:calc(16px * var(--fz,1));font-weight:700}
 .tabs button[aria-current=true]{background:var(--pill)}
 </style>
 <nav class="tabs">
@@ -177,7 +178,7 @@ nav.tabs{display:flex;align-items:center;justify-content:space-around;gap:4px;pa
 .li small{color:var(--mute);font-size:14px;white-space:nowrap}
 .li.dn span{text-decoration:line-through;opacity:.5}
 .ck{flex:none;width:22px;height:22px;margin-top:2px;border:1.5px solid var(--ink);border-radius:6px;display:grid;place-items:center;font-size:15px;line-height:1}
-.hl{background:var(--h,transparent);border-radius:3px;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl{background:var(--h,transparent);border-radius:2px;padding:1px 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .lab{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:19px;white-space:nowrap}
 .ics{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:var(--shade)}
 .ics[hidden]{display:none}
@@ -277,9 +278,12 @@ const IC_GROUPS=[
   ['생활',['☕️','🍽️','🎂','✈️','💊','🏥','📞','💻','📚','✏️','💸','🧹']]];
 const IC=IC_GROUPS.flatMap(g=>g[1]);
 /* free Korean handwriting fonts from Google Fonts; z = size nudge for small fonts */
-const FONTS=[['개구체','Gaegu',1],['나눔손글씨 펜','Nanum Pen Script',1.25],['나눔손글씨 붓','Nanum Brush Script',1.2],['하이멜로디','Hi Melody',1.1],['감자꽃','Gamja Flower',1],['푸어스토리','Poor Story',1],['귀여운체','Cute Font',1.25],['싱글데이','Single Day',1.05],['연성체','Yeon Sung',1],['동글','Dongle',1.35],['고운돋움','Gowun Dodum',.95]];
+const FONTS=[['개구체','Gaegu',1],['스스로넷 손글씨','SSRONET Handwritten',1.15],['나눔손글씨 펜','Nanum Pen Script',1.25],['나눔손글씨 붓','Nanum Brush Script',1.2],['하이멜로디','Hi Melody',1.1],['감자꽃','Gamja Flower',1],['푸어스토리','Poor Story',1],['귀여운체','Cute Font',1.25],['싱글데이','Single Day',1.05],['연성체','Yeon Sung',1],['동글','Dongle',1.35],['고운돋움','Gowun Dodum',.95]];
 function applyFont(i){setTimeout(()=>{try{document.fonts.ready.then(()=>window.dispatchEvent(new Event('resize')))}catch(e){}},50);const f=FONTS[i]||FONTS[0];document.documentElement.style.setProperty('--hand',`"${f[1]}",ui-rounded,system-ui,sans-serif`);document.body.style.zoom='';document.documentElement.style.setProperty('--fz',f[2])}
-let fontIdx=0;try{fontIdx=+localStorage.getItem('mycal.v1.font')||0}catch(e){}
+let fontIdx=0;try{const v=localStorage.getItem('mycal.v1.font')||'';
+  if(/^\d+$/.test(v)){const i=+v;fontIdx=i>=1?i+1:i}  /* older saves kept a list number */
+  else{const i=FONTS.findIndex(f=>f[1]===v);fontIdx=i<0?0:i}
+  if(!FONTS[fontIdx])fontIdx=0}catch(e){}
 const STAMPS=['⭐️','❤️','🎉','🎂','✈️','💪','📚','☕️','🍰','🌸','🏃','💼','💊','🧹','💸','😊','😢','🔥'];
 const MON=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
 const WD=['일','월','화','수','목','금','토'];
@@ -491,7 +495,7 @@ $('#fF').addEventListener('submit',e=>{
   (db.ev[s]||(db.ev[s]=[])).push(it);save();editId=null;drawSheet();panel('dm');
 });
 function drawFonts(){$('#omL').innerHTML=FONTS.map((f,i)=>`<button class="fo" data-font="${i}" aria-pressed="${i===fontIdx}" style="font-family:'${f[1]}';font-size:${Math.round(24*f[2])}px">${f[0]} 12월 20일<small>${i===fontIdx?'사용 중':''}</small></button>`).join('')}
-$('#omL').addEventListener('click',e=>{const b=e.target.closest('[data-font]');if(!b)return;fontIdx=+b.dataset.font;try{localStorage.setItem('mycal.v1.font',fontIdx)}catch(_){}applyFont(fontIdx);drawFonts();render()});
+$('#omL').addEventListener('click',e=>{const b=e.target.closest('[data-font]');if(!b)return;fontIdx=+b.dataset.font;try{localStorage.setItem('mycal.v1.font',FONTS[fontIdx][1])}catch(_){}applyFont(fontIdx);drawFonts();render()});
 function drawStamps(){const st=db.st[shKey]||[];$('#smC').innerHTML=st.length?st.map((s,i)=>`<button type="button" data-unst="${i}" aria-label="스탬프 떼기">${s}</button>`).join(''):'<span class="hint">아직 없어요</span>'}
 $('#smG').addEventListener('click',e=>{const b=e.target.closest('[data-stp]');if(!b)return;const st=db.st[shKey]||(db.st[shKey]=[]);if(st.length>=4){toast('스탬프는 4개까지예요');return}st.push(b.dataset.stp);save();drawStamps()});
 $('#smC').addEventListener('click',e=>{const b=e.target.closest('[data-unst]');if(!b)return;const st=db.st[shKey]||[];st.splice(+b.dataset.unst,1);if(!st.length)delete db.st[shKey];save();drawStamps()});
