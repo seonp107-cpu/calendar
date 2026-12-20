@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>My calendar</title>
-<meta name="claude:search" content="A hand-drawn style personal calendar web app with month, week, day and year views. Pick from several Korean handwriting fonts. A minimal Cycle tab tracks periods with estimated next period and fertile days, logs, charts and colour themes. Tap a date to add to-dos with an icon, highlighter colour and start and end dates, stick emoji stamps or attach photos, keep a yearly vision board of keyword, nine goal boxes and a photo grid, and paint a 5-minute timebox grid for the day. Black and off-white doodle look with chunky cut-paper month titles, made to be added to a phone home screen like an app.">
+<meta name="claude:search" content="A hand-drawn style personal calendar web app with month, week, day and year views. Pick from several Korean handwriting fonts. Tap a date to add to-dos with an icon, highlighter colour and start and end dates, stick emoji stamps or attach photos, keep a yearly vision board of keyword, nine goal boxes and a photo grid, and paint a 5-minute timebox grid for the day. Black and off-white doodle look with chunky cut-paper month titles, made to be added to a phone home screen like an app.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -210,11 +210,11 @@ main{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative
 </style>
 <style>
 nav.tabs{display:flex;align-items:center;justify-content:space-around;gap:4px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));border-top:1.5px solid var(--line)}
-.tabs button{flex:1;height:44px;border-radius:22px;font-size:calc(15px * var(--fz,1));font-weight:700}
+.tabs button{flex:1;height:44px;border-radius:22px;font-size:calc(16px * var(--fz,1));font-weight:700}
 .tabs button[aria-current=true]{background:var(--pill)}
 </style>
 <nav class="tabs">
-  <button data-v="month">Month</button><button data-v="week">Week</button><button data-v="day">Day</button><button data-v="year">Year</button><button data-v="vision">Vision</button><button data-v="cycle">Cycle</button>
+  <button data-v="month">Month</button><button data-v="week">Week</button><button data-v="day">Day</button><button data-v="year">Year</button><button data-v="vision">Vision</button>
 </nav>
 </div>
 
@@ -400,7 +400,7 @@ const firstPic=(k,cls='ph')=>pics[k]?`<img class="${cls}" src="${pics[k][0].url}
 
 let view='month',cur=today(),pick=null,slide='';
 const defVY=()=>{const t=today();return t.getMonth()===11?t.getFullYear()+1:t.getFullYear()};let vy=defVY();
-try{const v=localStorage.getItem(KEY+'.view');if(['month','week','day','year','vision','cycle'].includes(v))view=v}catch(e){}
+try{const v=localStorage.getItem(KEY+'.view');if(['month','week','day','year','vision'].includes(v))view=v}catch(e){}
 
 const main=$('#main'),big=$('#big'),sub=$('#sub');
 const label=e=>`${e.ic?IC[e.ic]+' ':''}<span class="hl" style="--h:${hl(e.c)||'transparent'}">${esc(e.t)}</span>`;
@@ -431,7 +431,7 @@ function renderMonth(){
   const n=Math.round((end-start)/864e5)+1;
   let cells='';
   for(let i=0;i<n;i++){const d=addD(start,i),k=key(d);
-    cells+=`<div class="c${d.getMonth()!==m?' o':''}" data-d="${k}"><span class="n${isToday(d)?' t':''}${perDays().has(k)?' pdd':''}">${d.getDate()}</span>${stamps(k)}${chips(k)}</div>`}
+    cells+=`<div class="c${d.getMonth()!==m?' o':''}" data-d="${k}"><span class="n${isToday(d)?' t':''}">${d.getDate()}</span>${stamps(k)}${chips(k)}</div>`}
   main.innerHTML=`<div class="wh">${['월','화','수','목','금','토','일'].map(w=>`<span>${w}</span>`).join('')}</div><div class="mgw"><div class="mg ${slide}" style="grid-template-rows:repeat(${n/7},minmax(min-content,1fr))">${cells}</div></div>`;
 }
 
