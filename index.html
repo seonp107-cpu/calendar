@@ -40,7 +40,9 @@ header{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
 #sub{flex:none;font-size:14px;color:var(--mute)}
 .nav{display:flex;gap:5px;flex:none}
 .nav button{height:32px;min-width:36px;padding:0 9px;border:1.5px solid var(--line);border-radius:10px;font-weight:700;font-size:14px;display:grid;place-items:center;background:var(--bg)}
+.nav button[hidden]{display:none}
 .nav button:active{background:var(--pill)}
+#bWide svg{width:19px;height:17px;stroke-width:2}#bWide[aria-pressed=true]{background:var(--pill);border-color:var(--ink)}
 .nav svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <header>
@@ -49,8 +51,9 @@ header{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
     <button data-a="prev" aria-label="이전"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
     <button data-a="today">오늘</button>
     <button data-a="next" aria-label="다음"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
-    <button data-a="diary">일기</button>
-    <button data-a="font" aria-label="글꼴 바꾸기" style="font-family:serif;font-size:17px">Aa</button>
+    <button data-a="diary" id="bDiary">일기</button>
+    <button data-a="wide" id="bWide" aria-label="타임박스 크게 보기" hidden><svg viewBox="0 0 20 18"><path d="M18 5H2l4-3.5M2 5l4 3.5M2 13h16l-4-3.5M18 13l-4 3.5"/></svg></button>
+    <button data-a="font" id="bFont" aria-label="글꼴 바꾸기" style="font-family:serif;font-size:17px">Aa</button>
   </div>
 </header>
 
@@ -115,13 +118,23 @@ main{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative
 .tpl{display:flex;gap:6px;padding:8px;border-top:1.5px solid var(--line)}
 .tpl button{flex:1;height:42px;border-radius:11px;border:1.5px solid var(--line);font-weight:700;font-size:15px}
 .tpl .ds{border-style:dashed}
-.tbh,.tr{display:grid;grid-template-columns:22px repeat(12,minmax(0,1fr))}
-.tbh{font-size:10px;color:var(--mute);text-align:right;padding:4px 4px 2px 2px}
+.tbh,.tr{display:grid;grid-template-columns:22px repeat(2,minmax(0,1fr))}
+.tbh{font-size:10px;color:var(--mute);text-align:left;padding:4px 4px 2px 2px}.tbh span{padding-left:3px}
 .tb{flex:1;display:grid;grid-template-rows:repeat(24,minmax(0,1fr));padding:0 4px 4px 2px;touch-action:none}
 .tr b{font-weight:400;font-size:12px;color:var(--mute);align-self:center}
-.tr i{margin:1.5px .5px;border:1px dashed var(--line);border-radius:3px}
-.tr i:nth-of-type(even){margin-right:2.5px}
+.tr i{margin:1.5px;border:1px dashed var(--line);border-radius:3px}
 .tr i.f{background:var(--c);border:1px solid var(--c)}
+.wide{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;display:grid;grid-template-rows:repeat(24,minmax(22px,1fr))}
+.wr{display:grid;grid-template-columns:58px repeat(2,minmax(0,1fr));border-bottom:1.5px solid var(--line)}
+.wr:last-child{border-bottom:0}
+.wr b{font:900 16px/1 var(--doodle);display:grid;place-items:center;border-right:1.5px solid var(--line)}
+.wr i{cursor:pointer;display:flex;align-items:center}
+.wr i:active{background:var(--shade)}
+.wr i.f{background:var(--c);color:#111;padding:0 8px;position:relative}
+.wr i.f.two{grid-column:span 2}
+.wr i.f.go{margin-bottom:-1.5px}
+.wr i.f.r{box-shadow:inset 1.5px 0 var(--bg)}
+.wr i span{font-size:calc(15px * var(--fz,1));line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .yr{flex:1;overflow:auto;scrollbar-width:none}
 .yg{display:grid;grid-template-columns:76px repeat(31,var(--cw));grid-template-rows:repeat(12,minmax(0,1fr));height:100%;width:max-content;--cw:min(29vw,130px)}
@@ -307,6 +320,12 @@ nav.tabs{display:flex;align-items:center;justify-content:space-around;gap:4px;pa
 .blk{height:48px;padding:0 26px;border-radius:14px;background:var(--ink);color:var(--inv);font-weight:700;font-size:19px}
 .ghost{height:48px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);font-weight:700;font-size:17px;margin-right:auto}
 .ghost.warn{border-color:#ff5a4e;color:#ff5a4e}
+#tF small{font-size:15px;color:var(--mute);display:block;margin-bottom:6px}
+#tT,#tm select{font:20px var(--hand);height:52px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%;-webkit-user-select:text;user-select:text}
+#tm select{-webkit-appearance:none;appearance:none;text-align:center;text-align-last:center}
+.tt{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);align-items:center;text-align:center}
+.tq{display:flex;gap:8px;margin-top:8px}.tq button{flex:1;height:42px;border-radius:21px;border:1.5px solid var(--line);font-size:17px}
+#tP .chips{max-height:92px;overflow-y:auto}#tP .chips button{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .stg button{aspect-ratio:1;border-radius:12px;font-size:28px;background:var(--shade)}
 .stc{display:flex;gap:6px;min-height:44px;align-items:center;flex-wrap:wrap}
@@ -353,6 +372,17 @@ nav.tabs{display:flex;align-items:center;justify-content:space-around;gap:4px;pa
     </form>
     <div class="cdf"><button class="ghost" data-a="fdel" id="fDel" hidden>삭제</button><button class="blk" type="submit" form="fF" id="fGo">추가</button></div>
   </div>
+  <div class="cd" id="tm" role="dialog" aria-modal="true" aria-labelledby="tmT" hidden>
+    <div class="cdh"><span id="tmT"></span><button class="x" data-a="close" aria-label="닫기"><svg viewBox="0 0 22 22"><path d="M4 4l14 14M18 4 4 18"/></svg></button></div>
+    <form class="cdb" id="tF">
+      <input id="tT" placeholder="할 일 입력" aria-label="할 일" autocomplete="off" enterkeyhint="done">
+      <div id="tP"><small>오늘 일정에서 고르기</small><div class="chips" id="tL"></div></div>
+      <div><div class="tt"><select id="tS" aria-label="시작 시간"></select><span>–</span><select id="tE" aria-label="끝 시간"></select></div>
+        <div class="tq"><button type="button" data-more="1">+30분</button><button type="button" data-more="2">+1시간</button></div></div>
+      <div class="hls" id="tH"></div>
+    </form>
+    <div class="cdf"><button class="ghost" data-a="tdel" id="tDel" hidden>삭제</button><button class="blk" type="submit" form="tF" id="tGo">등록</button></div>
+  </div>
   <div class="cd" id="cm" role="dialog" aria-modal="true" aria-labelledby="cmT" hidden>
     <div class="cdh"><span id="cmT"></span><button class="x" data-a="close" aria-label="닫기"><svg viewBox="0 0 22 22"><path d="M4 4l14 14M18 4 4 18"/></svg></button></div>
     <div class="cdb" id="cmB"></div>
@@ -390,7 +420,6 @@ nav.tabs{display:flex;align-items:center;justify-content:space-around;gap:4px;pa
 const $=s=>document.querySelector(s);
 const KEY='mycal.v1';
 const HL=['','#ecc5ca','#ece0a6','#c2d0e3','#c3dfca','#d6c7e3','#e0e0e0'];
-const TBC=['var(--ink)','#e597a2','#d9c25e','#8ea8d0','#8cc29b','#b29bd0','#b8b8b8'];
 /* keep the first five in place: saved events point at them by number */
 const IC_GROUPS=[
   ['기본',['','✓','📙','🎬','📍','⭐️','❤️','📌']],
@@ -415,12 +444,12 @@ const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth()
 const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const monday=d=>addD(d,-((d.getDay()+6)%7));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const col=i=>TBC[i]||TBC[0];
+const col=i=>HL[i]||HL[6];
 const hl=i=>HL[i]||'';
 const fmtD=k=>{const d=fromKey(k);return `${d.getMonth()+1}/${d.getDate()}`};
 
-let db={ev:{},tb:{},tpl:null,vb:{},st:{},pd:[],pl:{},pc:{pal:0,sw:false},dy:{}};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')db={ev:s.ev||{},tb:s.tb||{},tpl:s.tpl||null,vb:s.vb||{},st:s.st||{},pd:s.pd||[],pl:s.pl||{},pc:s.pc||{pal:0,sw:false},dy:s.dy||{}}}catch(e){}
+let db={ev:{},tb:{},tn:{},tpl:null,vb:{},st:{},pd:[],pl:{},pc:{pal:0,sw:false},dy:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')db={ev:s.ev||{},tb:s.tb||{},tn:s.tn||{},tpl:s.tpl||null,vb:s.vb||{},st:s.st||{},pd:s.pd||[],pl:s.pl||{},pc:s.pc||{pal:0,sw:false},dy:s.dy||{}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
 const evs=k=>db.ev[k]||[];
 /* events with a 마감일 also show on every day up to it */
@@ -454,7 +483,8 @@ function delPhoto(id){const [d,p]=findPic(id);if(!p)return;
   if(idb){try{store('full','readwrite').delete(id);store('thumb','readwrite').delete(id)}catch(e){}}}
 const firstPic=(k,cls='ph')=>pics[k]?`<img class="${cls}" src="${pics[k][0].url}" alt="">`:'';
 
-let view='month',cur=today(),pick=null,slide='';
+let view='month',cur=today(),pick=null,slide='',wide=false;
+try{wide=localStorage.getItem(KEY+'.wide')==='1'}catch(e){}
 const defVY=()=>{const t=today();return t.getMonth()===11?t.getFullYear()+1:t.getFullYear()};let vy=defVY();
 try{const v=localStorage.getItem(KEY+'.view');if(['month','week','day','year','vision'].includes(v))view=v}catch(e){}
 
@@ -474,6 +504,7 @@ function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');c
 
 function header(){
   big.className='';
+  const isDay=view==='day';$('#bWide').hidden=!isDay;$('#bWide').setAttribute('aria-pressed',wide);$('#bDiary').hidden=$('#bFont').hidden=isDay;
   if(view==='day'){big.textContent=`${cur.getMonth()+1}.${pad(cur.getDate())}`;sub.textContent=`(${WD[cur.getDay()]})`}
   else if(view==='year'){big.textContent=cur.getFullYear();sub.textContent=''}
   else if(view==='vision'){big.textContent='VISION';sub.textContent=vy}
@@ -517,13 +548,38 @@ function remText(){
   return `${key(cur)===key(t)?'':'오늘 '}남은 시간: ${Math.floor(left/60)}h ${left%60}m`;
 }
 
+/* timebox: colours stay saved in 5-minute slots (db.tb, 0-287) so older records keep working;
+   the screen works in half hours (0-47) and names live in db.tn by half hour */
+const half=(k,h)=>{const tb=db.tb[k];if(tb)for(let i=h*6;i<h*6+6;i++)if(tb[i]!=null)return tb[i];return null};
+const halfN=(k,h)=>(db.tn[k]||{})[h]||"";
+function setHalf(k,h,v,n){const tb=db.tb[k]||(db.tb[k]={}),tn=db.tn[k]||(db.tn[k]={});
+  for(let i=h*6;i<h*6+6;i++){if(v==null)delete tb[i];else tb[i]=v}
+  if(v!=null&&n)tn[h]=n;else delete tn[h]}
+const tidyTb=k=>{for(const o of [db.tb,db.tn])if(o[k]&&!Object.keys(o[k]).length)delete o[k]};
+const evName=e=>(e.ic?IC[e.ic]+" ":"")+e.t.split("\n")[0];
+const hm=h=>`${pad(h>>1)}:${h%2?"30":"00"}`;
+/* neighbouring half hours with the same colour and name are one block [from,to) */
+function blockAt(k,h){const v=half(k,h);if(v==null)return null;const n=halfN(k,h),same=i=>half(k,i)===v&&halfN(k,i)===n;
+  let a=h,b=h+1;while(a>0&&same(a-1))a--;while(b<48&&same(b))b++;return {a,b,v,n}}
+function renderWide(k){
+  let html="";
+  for(let r=0;r<24;r++){let cs="";
+    for(let h=r*2;h<r*2+2;h++){const b=blockAt(k,h);
+      if(!b){cs+=`<i data-slot="${h}"></i>`;continue}
+      const two=h%2===0&&b.b>h+1,last=two?h+1:h;
+      cs+=`<i data-slot="${h}" class="f${two?" two":""}${b.b>(r+1)*2?" go":""}${h%2&&h===b.a?" r":""}" style="--c:${col(b.v)}">${h===b.a&&b.n?`<span>${esc(b.n)}</span>`:""}</i>`;h=last}
+    html+=`<div class="wr"><b>${r}</b>${cs}</div>`}
+  main.innerHTML=`<div class="wide" id="wide">${html}</div>`;
+}
+
 function renderDay(){
-  const k=key(cur),list=items(k),tb=db.tb[k]||{};
+  const k=key(cur),list=items(k);
+  if(wide){renderWide(k);return}
   if(pick&&!list.some(e=>e.id===pick))pick=null;
   const rows0=list.length?list.map(e=>`<div class="it${e.done?' dn':''}${pick===e.id?' s':''}" style="--c:${e.c?hl(e.c):'var(--line)'}" data-pick="${e.id}"><button class="ck" data-a="done" data-id="${e.id}" aria-label="완료">${e.done?'✓':''}</button><span>${e.ic?IC[e.ic]+' ':''}${esc(e.t)}</span></div>`).join(''):`<div class="empty">예상 일정이 없습니다.</div>`;
   let rows='';
-  for(let h=0;h<24;h++){let cs='';for(let j=0;j<12;j++){const s=h*12+j,v=tb[s];cs+=`<i data-s="${s}"${v!=null?` class="f" style="--c:${col(v)}"`:''}></i>`}rows+=`<div class="tr"><b>${pad(h)}</b>${cs}</div>`}
-  const lbl=Array.from({length:12},(_,j)=>`<span>${(j+1)*5}</span>`).join('');
+  for(let h=0;h<24;h++){let cs='';for(let j=0;j<2;j++){const s=h*2+j,v=half(k,s);cs+=`<i data-s="${s}"${v!=null?` class="f" style="--c:${col(v)}"`:''}></i>`}rows+=`<div class="tr"><b>${pad(h)}</b>${cs}</div>`}
+  const lbl='<span>00</span><span>30</span>';
   main.innerHTML=`<div class="rem" id="rem">${remText()}</div><div class="dp">
     <section class="pl"><h3>예상 일정</h3><div class="list">${pics[k]?`<div class="dph">${pics[k].map(p=>`<img src="${p.url}" data-pv="${p.id}" alt="">`).join('')}</div>`:''}${rows0}</div><button class="add" data-a="open" data-d="${k}">+ 일정 추가</button>
       <div class="tpl"><button class="ds" data-a="tplApply">템플릿 적용</button><button data-a="tplSave">템플릿 저장</button></div></section>
@@ -703,7 +759,7 @@ function step(dir){
 /* day modal / add form / stamps */
 let shKey=null,editId=null,fIc=0,fH=0;
 const ov=$('#ov'),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const panel=id=>['dm','fm','sm','om','cm','jm','em'].forEach(p=>$('#'+p).hidden=p!==id);
+const panel=id=>['dm','fm','tm','sm','om','cm','jm','em'].forEach(p=>$('#'+p).hidden=p!==id);
 {let n=0;$('#fIc').innerHTML=IC_GROUPS.map(([name,list])=>`<div class="icg"><small>${name}</small><div>${list.map(c=>{const i=n++;return `<button type="button" data-ic="${i}" aria-label="${i?'아이콘 '+c:'아이콘 없음'}">${i?c:'<i class="no"></i>'}</button>`}).join('')}</div></div>`).join('')}
 $('#fH').innerHTML=HL.map((c,i)=>`<button type="button" data-h="${i}" class="${i?'':'nh'}" style="--h:${c}" aria-label="${i?'형광펜 '+i:'형광펜 없음'}"></button>`).join('');
 $('#smG').innerHTML=STAMPS.map(s=>`<button type="button" data-stp="${s}">${s}</button>`).join('');
@@ -760,6 +816,35 @@ $('#fF').addEventListener('submit',e=>{
   it.t=t;it.c=fH;it.ic=fIc;if(en>s)it.end=en;else delete it.end;
   (db.ev[s]||(db.ev[s]=[])).push(it);save();editId=null;drawSheet();panel('dm');
 });
+/* timebox entry */
+let tC=1,tOld=null;
+$("#tS").innerHTML=Array.from({length:48},(_,h)=>`<option value="${h}">${hm(h)}</option>`).join("");
+$("#tE").innerHTML=Array.from({length:48},(_,h)=>`<option value="${h+1}">${hm(h+1)}</option>`).join("");
+$("#tH").innerHTML=HL.map((c,i)=>i?`<button type="button" data-tc="${i}" style="--h:${c}" aria-label="색 ${i}"></button>`:"").join("");
+const tGoReset=()=>{const b=$("#tGo");delete b.dataset.sure;b.textContent=tOld?"수정":"등록"};
+function drawTm(){$("#tH").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.tc===(tC||6)));
+  $("#tL").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.nm===$("#tT").value));tGoReset()}
+function openTm(h){const k=key(cur),b=blockAt(k,h),list=items(k);tOld=b;
+  $("#tmT").textContent=b?`${hm(b.a)} – ${hm(b.b)}`:`${h%2?hm(h):(h>>1)+"시"}에 할 일`;
+  $("#tT").value=b?b.n:"";tC=b?b.v:1;$("#tS").value=b?b.a:h;$("#tE").value=b?b.b:h+1;$("#tS").dataset.was=$("#tS").value;
+  $("#tP").hidden=!list.length;$("#tL").innerHTML=list.map(e=>`<button type="button" data-nm="${esc(evName(e))}" data-c="${e.c||0}">${esc(evName(e))}</button>`).join("");
+  const del=$("#tDel");del.hidden=!b;delete del.dataset.sure;del.textContent="삭제";del.classList.remove("warn");
+  drawTm();panel("tm");ov.hidden=false}
+$("#tT").addEventListener("input",drawTm);
+$("#tS").addEventListener("focus",()=>{$("#tS").dataset.was=$("#tS").value});
+$("#tS").addEventListener("change",()=>{const s=$("#tS"),e=$("#tE"),len=Math.max(1,+e.value-(+s.dataset.was));e.value=Math.min(48,+s.value+len);s.dataset.was=s.value;tGoReset()});
+$("#tE").addEventListener("change",()=>{const s=$("#tS"),e=$("#tE");if(+e.value<=+s.value)s.value=+e.value-1;tGoReset()});
+$("#tF").addEventListener("click",e=>{
+  const m=e.target.closest("[data-more]");if(m){$("#tE").value=Math.min(48,+$("#tE").value+ +m.dataset.more);tGoReset();return}
+  const c=e.target.closest("[data-tc]");if(c){tC=+c.dataset.tc;drawTm();return}
+  const n=e.target.closest("[data-nm]");if(n){$("#tT").value=n.dataset.nm;tC=+n.dataset.c;drawTm()}});
+$("#tF").addEventListener("submit",e=>{e.preventDefault();
+  const n=$("#tT").value.trim(),k=key(cur),a=+$("#tS").value,z=+$("#tE").value,go=$("#tGo");if(!n){$("#tT").focus();return}
+  let hit=false;for(let h=a;h<z;h++)if(half(k,h)!=null&&!(tOld&&h>=tOld.a&&h<tOld.b))hit=true;
+  if(hit&&!go.dataset.sure){go.dataset.sure=1;go.textContent="겹쳐요 · 덮어쓰기";return}
+  if(tOld)for(let h=tOld.a;h<tOld.b;h++)setHalf(k,h,null);
+  for(let h=a;h<z;h++)setHalf(k,h,tC,n);
+  tidyTb(k);save();closeSheet()});
 function drawFonts(){$('#omL').innerHTML=FONTS.map((f,i)=>`<button class="fo" data-font="${i}" aria-pressed="${i===fontIdx}" style="font-family:'${f[1]}';font-size:${Math.round(24*f[2])}px">${f[0]} 12월 20일<small>${i===fontIdx?'사용 중':''}</small></button>`).join('')}
 $('#omL').addEventListener('click',e=>{const b=e.target.closest('[data-font]');if(!b)return;fontIdx=+b.dataset.font;try{localStorage.setItem('mycal.v1.font',FONTS[fontIdx][1])}catch(_){}applyFont(fontIdx);drawFonts();render()});
 function drawStamps(){const st=db.st[shKey]||[];$('#smC').innerHTML=st.length?st.map((s,i)=>`<button type="button" data-unst="${i}" aria-label="스탬프 떼기">${s}</button>`).join(''):'<span class="hint">아직 없어요</span>'}
@@ -776,6 +861,8 @@ document.addEventListener('click',e=>{
     else if(act==='today'){cur=today();vy=defVY();cm=new Date(today().getFullYear(),today().getMonth(),1);render()}
     else if(act==='close')closeSheet();
     else if(act==='new')openForm(null);
+    else if(act==='wide'){wide=!wide;try{localStorage.setItem(KEY+'.wide',wide?'1':'0')}catch(_){}render()}
+    else if(act==='tdel'){const b=$('#tDel');if(b.dataset.sure){const k=key(cur);for(let h=tOld.a;h<tOld.b;h++)setHalf(k,h,null);tidyTb(k);save();closeSheet()}else{b.dataset.sure=1;b.textContent='한 번 더 누르면 삭제';b.classList.add('warn')}}
     else if(act==='palsw'){db.pc.sw=!db.pc.sw;save();const sc=$('#cy')?.scrollTop;render();if($('#cy'))$('#cy').scrollTop=sc}
     else if(act==='hist'){histAll=!histAll;const sc=$('#cy')?.scrollTop;render();if($('#cy'))$('#cy').scrollTop=sc}
     else if(act==='ioin'){const got=parseHist($('#ioT').value);if(!got.length){toast('날짜를 찾지 못했어요');return}let n=0;
@@ -798,11 +885,13 @@ document.addEventListener('click',e=>{
     else if(act==='open')openSheet(a.dataset.d);
     else if(act==='goday'){cur=fromKey(shKey);view='day';try{localStorage.setItem(KEY+'.view',view)}catch(_){}closeSheet()}
     else if(act==='done'){const [,it]=findEv(a.dataset.id);if(it){it.done=!it.done;save();ov.hidden?render():drawSheet()}}
-    else if(act==='tplSave'){const k=key(cur);db.tpl={ev:evs(k).map(x=>({t:x.t,c:x.c,ic:x.ic||0})),tb:{...(db.tb[k]||{})}};save();toast('템플릿을 저장했어요')}
+    else if(act==='tplSave'){const k=key(cur);db.tpl={ev:evs(k).map(x=>({t:x.t,c:x.c,ic:x.ic||0})),tb:{...(db.tb[k]||{})},tn:{...(db.tn[k]||{})}};save();toast('템플릿을 저장했어요')}
     else if(act==='tplApply'){if(!db.tpl){toast('저장된 템플릿이 없어요');return}const k=key(cur),list=db.ev[k]||(db.ev[k]=[]);
       db.tpl.ev.forEach(x=>{if(!list.some(y=>y.t===x.t))list.push({id:uid(),t:x.t,c:x.c,ic:x.ic||0,done:false})});
-      if(!list.length)delete db.ev[k];db.tb[k]={...db.tpl.tb};save();render();toast('템플릿을 적용했어요')}
+      if(!list.length)delete db.ev[k];db.tb[k]={...db.tpl.tb};db.tn[k]={...(db.tpl.tn||{})};tidyTb(k);save();render();toast('템플릿을 적용했어요')}
     return}
+  const slotEl=e.target.closest('[data-slot]');
+  if(slotEl){openTm(+slotEl.dataset.slot);return}
   const cyEl=e.target.closest('[data-cy]');
   if(cyEl){cyPanel(cyEl.dataset.cy);return}
   const palEl=e.target.closest('[data-pal]');
@@ -822,7 +911,7 @@ document.addEventListener('click',e=>{
   const d=e.target.closest('[data-d]');
   if(d)openSheet(d.dataset.d);
 });
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#pv').hidden)closeViewer();else if(!ov.hidden){if(!$('#dm').hidden)closeSheet();else{drawSheet();panel('dm')}}});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#pv').hidden)closeViewer();else if(!ov.hidden){if(!$('#dm').hidden||!shKey)closeSheet();else{drawSheet();panel('dm')}}});
 
 /* photo input + viewer */
 let pvDay=null,pvId=null,pvUrl=null;
@@ -837,16 +926,16 @@ function closeViewer(){$('#pv').hidden=true;$('#pvImg').removeAttribute('src');i
 /* timebox painting */
 let paint=null;
 function cellAt(x,y){const el=document.elementFromPoint(x,y);return el&&el.matches&&el.matches('#tb i')?el:null}
-function setCell(el){const s=el.dataset.s,k=key(cur),tb=db.tb[k]||(db.tb[k]={});
-  if(paint.v==null){delete tb[s];el.className='';el.style.removeProperty('--c')}
-  else{tb[s]=paint.v;el.className='f';el.style.setProperty('--c',col(paint.v))}}
+function setCell(el){setHalf(key(cur),+el.dataset.s,paint.v,paint.n);
+  if(paint.v==null){el.className='';el.style.removeProperty('--c')}
+  else{el.className='f';el.style.setProperty('--c',col(paint.v))}}
 main.addEventListener('pointerdown',e=>{
   if(view!=='day')return;const el=cellAt(e.clientX,e.clientY);if(!el)return;
-  const k=key(cur),c=pick?((findEv(pick)[1]||{}).c||0):0,curV=(db.tb[k]||{})[el.dataset.s];
-  paint={v:curV===c?null:c};setCell(el);e.preventDefault();
+  const k=key(cur),s=+el.dataset.s,it=pick&&findEv(pick)[1],c=it?it.c||0:0,n=it?evName(it):'';
+  paint={v:half(k,s)===c&&halfN(k,s)===n?null:c,n};setCell(el);e.preventDefault();
 });
 main.addEventListener('pointermove',e=>{if(!paint)return;const el=cellAt(e.clientX,e.clientY);if(el)setCell(el)});
-const endPaint=()=>{if(!paint)return;paint=null;const k=key(cur);if(db.tb[k]&&!Object.keys(db.tb[k]).length)delete db.tb[k];save()};
+const endPaint=()=>{if(!paint)return;paint=null;tidyTb(key(cur));save()};
 addEventListener('pointerup',endPaint);addEventListener('pointercancel',endPaint);
 
 /* swipe month/day */
